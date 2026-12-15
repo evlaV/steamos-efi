@@ -255,7 +255,7 @@ AS_CASE([$target_cpu],[i386],
                  [emu],[true],
                  [TARGET_CFLAGS="$TARGET_CFLAGS -march=i386"])])
 
-AS_IF([test x"$target_m32"x"$target_m63" = x1x1],
+AS_IF([test x"$target_m32"x"$target_m64" = x1x1],
       [AC_MSG_ERROR([Target cannot be both 32 and 64 bit])])
 
 AS_IF([test x"$target_m32" = x1],
