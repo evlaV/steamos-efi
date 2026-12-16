@@ -65,7 +65,7 @@ HOST_CPPFLAGS="$HOST_CPPFLAGS -Wall -W"
 
 AS_CASE([$target_cpu],
         [amd64],    [target_cpu=x86_64],
-        [aarch64*], [target_cpu=arm64],
+        [aarch64*], [target_cpu=aarch64],
         [x86_64],   [true],
         [AC_MSG_ERROR([Unsupported CPU "$target_cpu"])])
 
@@ -95,7 +95,7 @@ AS_IF([test x"$with_platform" = x],
                [i386-apple], [platform=efi],
                [x86_64-*],   [platform=efi],
                [ia64-*],     [platform=efi],
-               [arm64-*],    [platform=efi],
+               [aarch64-*],  [platform=efi],
                [AC_MSG_ERROR([unsupported CPU, use --with-platform: "$target_cpu"])])],
       [platform="$with_platform"])
 
@@ -255,7 +255,7 @@ AS_CASE([$target_cpu],[i386],
                  [emu],[true],
                  [TARGET_CFLAGS="$TARGET_CFLAGS -march=i386"])])
 
-AS_IF([test x"$target_m32"x"$target_m63" = x1x1],
+AS_IF([test x"$target_m32"x"$target_m64" = x1x1],
       [AC_MSG_ERROR([Target cannot be both 32 and 64 bit])])
 
 AS_IF([test x"$target_m32" = x1],
@@ -274,7 +274,7 @@ AS_IF([test x"$target_m64" = x1],
 # Some toolchains enable these features by default, but they need
 # registers that aren't set up properly pre-OS start
 AS_CASE([$platform-$target_cpu],
-        [emu-*], [true]
+        [emu-*], [true],
         [*-i386|*-x86_64],
         [TARGET_CFLAGS="$TARGET_CFLAGS -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow"])
 

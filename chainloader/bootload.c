@@ -48,9 +48,6 @@
 // this converts micro-seconds to event timeout in 10ns
 #define EFI_TIMER_PERIOD_MICROSECONDS(s) (s * 10)
 
-// this is x86_64 specific
-#define EFI_STUB_ARCH 0x8664
-
 static MENU_REASON display_menu = MENU_REASON_NONE;
 static BOOLEAN verbose_boot = FALSE;
 

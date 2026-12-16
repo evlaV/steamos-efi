@@ -3,8 +3,6 @@ stages:
 
 .build_template:
   stage: build
-  tags:
-    - x86_64-linux-kvm-docker
   script:
     - autoreconf -ivf
     - ./configure --prefix=/usr --with-release-version="$(date +%Y%m%d.%H%M)"
@@ -32,14 +30,29 @@ stages:
     - pacman -S --noconfirm base-devel
     - pacman -S --noconfirm grub fontconfig noto-fonts gnu-efi-libs
 
-build:debian-13:
+build:x86_64-debian-13:
   extends: .build_apt_template
   image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/debian:trixie-slim
+  tags:
+    - x86_64-linux-kvm-docker
 
-build:arch:
+build:x86_64-arch:
   extends: .build_pac_template
   image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/archlinux:base-devel
+  tags:
+    - x86_64-linux-kvm-docker
 
-build:jupiter:
+build:x86_64-jupiter:
   extends: .build_pac_template
   image: registry.gitlab.steamos.cloud/steam/steamos-docker-images/jupiter-main/base-devel:latest
+  tags:
+    - x86_64-linux-kvm-docker
+
+build:aarch64-frame:
+  extends: .build_pac_template
+  image:
+    name: registry.gitlab.steamos.cloud/deckard/deckardos/holo/steamos-arm64-package-builder-main:latest
+    docker:
+      user: root
+  tags:
+    - aarch64-linux-docker
